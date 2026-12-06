@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Two-player chess for black-and-white e-ink tablets. Works offline.">
+  <title>E-ink Chess</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main id="app" class="portrait">
+    <section class="player" id="player-top" aria-live="polite">
+      <span class="player-name"></span>
+      <span class="player-status"></span>
+      <span class="player-captures"></span>
+      <button type="button" class="clock" hidden></button>
+    </section>
+
+    <div id="board" role="grid" aria-label="Chess board"></div>
+
+    <section class="player" id="player-bottom" aria-live="polite">
+      <span class="player-name"></span>
+      <span class="player-status"></span>
+      <span class="player-captures"></span>
+      <button type="button" class="clock" hidden></button>
+    </section>
+
+    <nav id="controls">
+      <button type="button" data-action="undo">Undo</button>
+      <button type="button" data-action="flip">Flip</button>
+      <button type="button" data-action="draw">Draw</button>
+      <button type="button" data-action="resign">Resign</button>
+      <button type="button" data-action="new">New</button>
+      <button type="button" data-action="menu">Menu</button>
+    </nav>
+
+    <div id="moves" aria-label="Moves"></div>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title"></h2>
+      <div class="modal-body"></div>
+      <div class="modal-buttons"></div>
+    </div>
+  </div>
+
+  <div id="flash" hidden></div>
+
+  <noscript><p class="noscript">This chess game needs JavaScript turned on.</p></noscript>
+</body>
+</html>
