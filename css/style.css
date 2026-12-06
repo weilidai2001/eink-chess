@@ -150,7 +150,10 @@ button:focus-visible {
 
 .piece {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
@@ -170,7 +173,10 @@ button:focus-visible {
 .sq.last::before {
   content: '';
   position: absolute;
-  inset: 4px;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  left: 4px;
   border: 3px dashed #000;
   z-index: 0;
   pointer-events: none;
@@ -199,7 +205,10 @@ button:focus-visible {
 .sq.capture::after {
   content: '';
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 2;
   pointer-events: none;
   background:
@@ -215,7 +224,10 @@ button:focus-visible {
 .sq.check::after {
   content: '';
   position: absolute;
-  inset: 4%;
+  top: 4%;
+  right: 4%;
+  bottom: 4%;
+  left: 4%;
   border-radius: 50%;
   border: 6px solid #000;
   background: #fff;
@@ -227,6 +239,7 @@ button:focus-visible {
 .coord {
   position: absolute;
   z-index: 3;
+  font-size: 12px;
   font-size: max(11px, calc(var(--sq) * 0.19));
   line-height: 1;
   padding: 1px 2px;
@@ -386,7 +399,10 @@ button:focus-visible {
 
 .modal {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -455,9 +471,16 @@ button:focus-visible {
 }
 
 .promo button {
-  aspect-ratio: 1;
+  height: 110px;
   padding: 6px;
   min-height: 0;
+}
+
+@supports (aspect-ratio: 1) {
+  .promo button {
+    height: auto;
+    aspect-ratio: 1;
+  }
 }
 
 .promo button svg {
@@ -517,7 +540,10 @@ button:focus-visible {
 /* Full-screen flash to clear e-ink ghosting. */
 #flash {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 100;
   background: #000;
 }
