@@ -1,5 +1,5 @@
 // Offline support: serve the app from cache, refresh the cache in the background.
-const CACHE = 'eink-chess-v2';
+const CACHE = 'eink-chess-v3';
 const ASSETS = [
   './',
   './index.html',
