@@ -2,7 +2,7 @@
   "name": "eink-chess",
   "private": true,
   "type": "module",
-  "description": "Two-player chess for black-and-white e-ink tablets.",
+  "description": "Two-player chess for black-and-white e-ink tablets: on one device, or on two over the internet.",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "start": "python3 -m http.server 8642"

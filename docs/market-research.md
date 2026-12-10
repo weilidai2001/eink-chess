@@ -33,8 +33,10 @@ no animation, few repaints, avoid subtle gradients, expect ghosting.
 
 - **Pure black and white.** Dark squares are hatched by default (crisp in every Boox refresh mode,
   where greys get dithered); a grey option is there for HD mode.
-- **No animation, no hover, no drag.** Tap a piece, tap a square. Only squares that change are
-  redrawn, so the panel repaints as little as possible.
+- **No hover, no drag, no smooth animation by default.** Tap a piece, tap a square. Only squares
+  that change are redrawn, so the panel repaints as little as possible. A move animates in three
+  still frames rather than a smooth slide: every e-ink repaint can leave a ghost, and three frames
+  read as movement while costing three repaints. Laptops get a smooth slide.
 - **Original high-contrast SVG pieces** with a white halo, so black pieces stay distinct on hatched
   squares. No Unicode glyphs (Android renders some as colour emoji).
 - **Face-to-face mode** like Lichess OTB: black's pieces and info bar are upside down so the tablet
@@ -45,3 +47,26 @@ no animation, few repaints, avoid subtle gradients, expect ghosting.
 - **Survives the browser being killed**: the game is saved on every move. Undo, PGN export.
 - **Offline**: a service worker caches the app after the first visit.
 - **No dependencies**, no build step, MIT-licensed own rules engine verified with perft counts.
+
+## Two devices (added December 2026)
+
+The tablet player and a laptop player each get their own screen, which also stops either of them
+tapping moves for the other. The networking is the one built for the sister
+[e-ink battleship](https://github.com/weilidai2001/eink-battleship) game: a four-digit room code,
+public MQTT relays over secure WebSockets (one of them on port 443, which most networks allow), and
+whole-state sync with revision numbers so lost or repeated messages and reloads recover.
+
+What is specific to chess:
+
+- The moves list is shared, but each device only adds moves for its own colour and checks the
+  other device's moves against the rules before taking them.
+- **Undo** is only for the player who just moved, until the other player replies, and needs no
+  approval. The host carries it out as a new game number with the shortened move list, so both
+  devices always agree on which move was taken back, even if the reply was already on its way.
+- **Draw offers** are made after your own move (the etiquette in over-the-board chess), so the
+  offer cannot go stale on the side that made it.
+- Online games have no clock: the two devices' clocks would have to agree across sleep and
+  network delays, and casual games between family members rarely use one.
+
+For younger players the move list is replaced on the main screen by the last move in words and a
+**Replay** button, which also leaves more room for the board.

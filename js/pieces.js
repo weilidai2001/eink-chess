@@ -101,9 +101,11 @@ export function pieceLabel(letter) {
 }
 
 /** Markup for a piece given as a FEN letter ("N" white knight, "q" black queen). */
+// The view box trims the empty margin round the artwork (halo included), so pieces fill more of
+// their square and are easier to see.
 export function pieceSVG(letter, className = 'piece') {
   const color = letter === letter.toUpperCase() ? 'w' : 'b';
   const type = letter.toLowerCase();
   const label = pieceLabel(letter);
-  return `<svg class="${className}" viewBox="0 0 100 100" role="img" aria-label="${label}"><use href="#pc-${color}${type}"/></svg>`;
+  return `<svg class="${className}" viewBox="4 1 92 92" role="img" aria-label="${label}"><use href="#pc-${color}${type}"/></svg>`;
 }

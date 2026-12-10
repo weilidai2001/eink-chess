@@ -1,5 +1,5 @@
 // Offline support: serve the app from cache, refresh the cache in the background.
-const CACHE = 'eink-chess-v1';
+const CACHE = 'eink-chess-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,10 @@ const ASSETS = [
   './js/app.js',
   './js/engine.js',
   './js/pieces.js',
+  './js/match.js',
+  './js/session.js',
+  './js/net.js',
+  './js/mqtt.js',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',
