@@ -1,5 +1,8 @@
 // Offline support: serve the app from cache, refresh the cache in the background.
-const CACHE = 'eink-chess-v3';
+// Every GitHub Pages project on this account shares one origin, and so one set of caches:
+// only ever delete our own old versions, never another app's.
+const PREFIX = 'eink-chess-';
+const CACHE = PREFIX + 'v4';
 const ASSETS = [
   './',
   './index.html',
@@ -30,7 +33,11 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) =>
+        Promise.all(
+          keys.filter((k) => k.indexOf(PREFIX) === 0 && k !== CACHE).map((k) => caches.delete(k)),
+        ),
+      )
       .then(() => self.clients.claim()),
   );
 });
